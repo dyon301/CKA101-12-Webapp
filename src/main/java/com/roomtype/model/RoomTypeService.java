@@ -1,0 +1,55 @@
+package com.roomtype.model;
+
+import java.util.List;
+
+public class RoomTypeService {
+
+	private RoomTypeDAO_interface dao;
+
+	public RoomTypeService() {
+		dao = new RoomTypeJDBCDAO();
+	}
+
+	public RoomTypeVO addRoomType(String roomTypeName, Integer roomTypeAmount, String roomTypeContent,
+			Boolean roomTypeStatus, Integer roomTypePrice) {
+
+		RoomTypeVO roomTypeVO = new RoomTypeVO();
+
+		roomTypeVO.setRoomTypeName(roomTypeName);
+		roomTypeVO.setRoomTypeAmount(roomTypeAmount);
+		roomTypeVO.setRoomTypeContent(roomTypeContent);
+		roomTypeVO.setRoomTypeStatus(roomTypeStatus);
+		roomTypeVO.setRoomTypePrice(roomTypePrice);
+		dao.insert(roomTypeVO);
+
+		return roomTypeVO;
+	}
+
+	public RoomTypeVO updateRoomType(Integer roomTypeId, String roomTypeName, Integer roomTypeAmount, String roomTypeContent,
+			Boolean roomTypeStatus, Integer roomTypePrice) {
+
+		RoomTypeVO roomTypeVO = new RoomTypeVO();
+
+		roomTypeVO.setRoomTypeId(roomTypeId);
+		roomTypeVO.setRoomTypeName(roomTypeName);
+		roomTypeVO.setRoomTypeAmount(roomTypeAmount);
+		roomTypeVO.setRoomTypeContent(roomTypeContent);
+		roomTypeVO.setRoomTypeStatus(roomTypeStatus);
+		roomTypeVO.setRoomTypePrice(roomTypePrice);
+		dao.update(roomTypeVO);
+
+		return roomTypeVO;
+	}
+
+	public void deleteRoomType(Integer roomTypeId) {
+		dao.delete(roomTypeId);
+	}
+
+	public RoomTypeVO getOneRoomType(Integer roomTypeId) {
+		return dao.findByPrimaryKey(roomTypeId);
+	}
+
+	public List<RoomTypeVO> getAll() {
+		return dao.getAll();
+	}
+}
